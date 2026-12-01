@@ -19,7 +19,7 @@ pyo3 = {version = "0.30.1", features = ["anyhow"], optional = true}
 regex-syntax = "0.8.11"
 serde = {version = "1.0.229", features = ["derive"]}
 strum = {version = "0.28.0", features = ["derive"]}
-wirefilter-engine = {git = "https://github.com/jonasbb/wirefilter/", rev = "b0b90b3ab6cc85ad86b8be6a7a9645b85666f452", features = [
+wirefilter-engine = {git = "https://github.com/jonasbb/wirefilter/", rev = "f4518d1c3c586c8a0b69e324e6eff59673bc902d", features = [
     "regex",
 ]}
 

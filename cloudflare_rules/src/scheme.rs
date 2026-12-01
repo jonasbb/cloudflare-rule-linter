@@ -88,6 +88,9 @@ pub(crate) fn build_scheme(phase: Phase) -> Scheme {
         builder
             .add_function("concat", wirefilter::ConcatFunction {})
             .unwrap();
+        builder
+            .add_function("encode_hex", wirefilter::functions::EncodeHexFunction {})
+            .unwrap();
         if matches!(
             phase,
             Phase::HttpRequestFirewallCustom
@@ -114,6 +117,17 @@ pub(crate) fn build_scheme(phase: Phase) -> Scheme {
                     "encode_base64",
                     wirefilter::functions::EncodeBase64Function {},
                 )
+                .unwrap();
+        }
+        if matches!(
+            phase,
+            Phase::HttpRequestTransform
+                | Phase::HttpRequestLateTransform
+                | Phase::HttpResponseHeadersTransform
+                | Phase::Maximum
+        ) {
+            builder
+                .add_function("format_date", wirefilter::functions::FormatDateFunction {})
                 .unwrap();
         }
         builder
@@ -143,6 +157,29 @@ pub(crate) fn build_scheme(phase: Phase) -> Scheme {
                 wirefilter::functions::HashInRangeFunction {},
             )
             .unwrap();
+        if matches!(
+            phase,
+            Phase::HttpRequestLateTransform | Phase::HttpResponseHeadersTransform | Phase::Maximum
+        ) {
+            builder
+                .add_function("hmac_md5", wirefilter::functions::HmacMd5Function {})
+                .unwrap();
+            builder
+                .add_function("hmac_sha1", wirefilter::functions::HmacSha1Function {})
+                .unwrap();
+            builder
+                .add_function("hmac_sha256", wirefilter::functions::HmacSha256Function {})
+                .unwrap();
+            builder
+                .add_function("hmac_sha512", wirefilter::functions::HmacSha512Function {})
+                .unwrap();
+            builder
+                .add_function(
+                    "sign_sigv4_hmac_sha256",
+                    wirefilter::functions::SignSigv4HmacSha256Function {},
+                )
+                .unwrap();
+        }
         builder
             .add_function("len", wirefilter::functions::LenFunction {})
             .unwrap();

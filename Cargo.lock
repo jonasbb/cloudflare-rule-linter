@@ -1115,7 +1115,7 @@ dependencies = [
 [[package]]
 name = "wirefilter-engine"
 version = "0.7.0"
-source = "git+https://github.com/jonasbb/wirefilter/?rev=b0b90b3ab6cc85ad86b8be6a7a9645b85666f452#b0b90b3ab6cc85ad86b8be6a7a9645b85666f452"
+source = "git+https://github.com/jonasbb/wirefilter/?rev=f4518d1c3c586c8a0b69e324e6eff59673bc902d#f4518d1c3c586c8a0b69e324e6eff59673bc902d"
 dependencies = [
  "backtrace",
  "cfg-if",

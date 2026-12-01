@@ -78,3 +78,68 @@ fn test_hash_functions() {
         r#"sha512(http.request.uri.path) eq """#,
     );
 }
+
+#[test]
+fn test_new_functions() {
+    // https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#encode_hex
+    assert_can_parse_phase(
+        Phase::HttpRequestFirewallCustom,
+        r#"encode_hex(http.request.uri.path) eq """#,
+    );
+
+    // https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#format_date
+    assert_can_parse_phase(
+        Phase::HttpRequestTransform,
+        r#"format_date(http.request.timestamp.sec, "%Y%m%d") eq """#,
+    );
+    assert_can_parse_phase(
+        Phase::HttpRequestLateTransform,
+        r#"format_date(http.request.timestamp.sec, "%Y%m%d") eq """#,
+    );
+    assert_can_parse_phase(
+        Phase::HttpResponseHeadersTransform,
+        r#"format_date(http.request.timestamp.sec, "%Y%m%d") eq """#,
+    );
+
+    // https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#hmac_sha256
+    assert_can_parse_phase(
+        Phase::HttpRequestLateTransform,
+        r#"hmac_sha256("message", "key") eq """#,
+    );
+    assert_can_parse_phase(
+        Phase::HttpResponseHeadersTransform,
+        r#"hmac_sha256("message", "key") eq """#,
+    );
+    assert_can_parse_phase(
+        Phase::HttpRequestLateTransform,
+        r#"hmac_md5("message", "key") eq """#,
+    );
+    assert_can_parse_phase(
+        Phase::HttpRequestLateTransform,
+        r#"hmac_sha1("message", "key") eq """#,
+    );
+    assert_can_parse_phase(
+        Phase::HttpRequestLateTransform,
+        r#"hmac_sha512("message", "key") eq """#,
+    );
+    // https://developers.cloudflare.com/ruleset-engine/rules-language/functions/#sign_sigv4_hmac_sha256
+    assert_can_parse_phase(
+        Phase::HttpRequestLateTransform,
+        r#"sign_sigv4_hmac_sha256("input", "secret", 0, "region", "service", "AWS4", "aws4_request") eq """#,
+    );
+    assert_can_parse_phase(
+        Phase::HttpResponseHeadersTransform,
+        r#"sign_sigv4_hmac_sha256("input", "secret", 0, "region", "service", "AWS4", "aws4_request") eq """#,
+    );
+
+    assert!(
+        SCHEMES[&Phase::HttpRequestFirewallCustom]
+            .parse(r#"hmac_sha256("message", "key") eq """#)
+            .is_err()
+    );
+    assert!(
+        SCHEMES[&Phase::HttpRequestFirewallCustom]
+            .parse(r#"format_date(0, "%Y") eq """#)
+            .is_err()
+    );
+}
