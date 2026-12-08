@@ -830,9 +830,6 @@ fn requests_early(builder: &mut wirefilter::SchemeBuilder, #[allow(unused)] is_r
     // Ssl Fields
     builder.add_field("ssl", Type::Bool).unwrap();
 
-    // True Fields
-    builder.add_field("true", Type::Bool).unwrap();
-
     // GENERATED_SCHEMA_FIELDS_REQUESTS_EARLY_END
 }
 
@@ -2165,9 +2162,6 @@ fn add_all_fields(
     }
     // Ssl Fields
     builder.add_field("ssl", Type::Bool).unwrap();
-
-    // True Fields
-    builder.add_field("true", Type::Bool).unwrap();
 
     // GENERATED_SCHEMA_FIELDS_END
 }

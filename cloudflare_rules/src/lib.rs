@@ -41,6 +41,9 @@ pub fn parse_and_lint_expression_with_config(config: LinterConfig, expr: &str) -
 }
 
 /// Parse and lint an expression with an explicit `rule_phase` for this call.
+///
+/// The standalone expression `true` is accepted as a special case and cannot
+/// be combined with other operators.
 pub fn parse_and_lint_expression_with_config_and_phase(
     config: LinterConfig,
     expr: &str,
@@ -55,6 +58,9 @@ pub fn parse_and_lint_expression_with_config_and_phase(
     // The byte offsets will be unusable if there are multiple lines.
     // To avoid this situation, replace all newlines with spaces
     let expr = expr.replace("\n", " ");
+    if expr == "true" {
+        return result;
+    }
     // The string will be trimmed from whitespace.
     // This messes with the reverse span information, as they are relative to the trimmed string.
     // For restoring them, keep track of the trailing spaces

@@ -2,7 +2,7 @@
 //!
 //! These tests ensure that normal expressions can be parsed correctly.
 
-use cloudflare_rules::{Phase, SCHEMES};
+use cloudflare_rules::{LinterConfig, Phase};
 
 #[track_caller]
 fn assert_can_parse(expr: &str) {
@@ -11,11 +11,42 @@ fn assert_can_parse(expr: &str) {
 
 #[track_caller]
 fn assert_can_parse_phase(phase: Phase, expr: &str) {
-    SCHEMES
-        .get(&phase)
-        .expect("SCHEMES is always set")
-        .parse(expr)
-        .expect("All wirefilter rules in the test must be valid expressions.");
+    let reports = cloudflare_rules::parse_and_lint_expression_with_config_and_phase(
+        LinterConfig::default(),
+        expr,
+        phase,
+    );
+    assert!(
+        !reports.iter().any(|report| report.id == "parse_error"),
+        "All wirefilter rules in the test must be valid expressions: {expr}"
+    );
+}
+
+#[track_caller]
+fn assert_cannot_parse(expr: &str) {
+    assert_cannot_parse_phase(Phase::Maximum, expr);
+}
+
+#[track_caller]
+fn assert_cannot_parse_phase(phase: Phase, expr: &str) {
+    let reports = cloudflare_rules::parse_and_lint_expression_with_config_and_phase(
+        LinterConfig::default(),
+        expr,
+        phase,
+    );
+    assert!(
+        reports.iter().any(|report| report.id == "parse_error"),
+        "Expected wirefilter rule to fail parsing: {expr}"
+    );
+}
+
+#[test]
+fn test_standalone_true() {
+    assert_can_parse("true");
+    // No extra leading or trailing whitespace is allowed for the standalone `true` expression.
+    assert_cannot_parse(" true");
+    assert_cannot_parse("true ");
+    assert_cannot_parse("not true");
 }
 
 #[test]
@@ -132,14 +163,12 @@ fn test_new_functions() {
         r#"sign_sigv4_hmac_sha256("input", "secret", 0, "region", "service", "AWS4", "aws4_request") eq """#,
     );
 
-    assert!(
-        SCHEMES[&Phase::HttpRequestFirewallCustom]
-            .parse(r#"hmac_sha256("message", "key") eq """#)
-            .is_err()
+    assert_cannot_parse_phase(
+        Phase::HttpRequestFirewallCustom,
+        r#"hmac_sha256("message", "key") eq """#,
     );
-    assert!(
-        SCHEMES[&Phase::HttpRequestFirewallCustom]
-            .parse(r#"format_date(0, "%Y") eq """#)
-            .is_err()
+    assert_cannot_parse_phase(
+        Phase::HttpRequestFirewallCustom,
+        r#"format_date(0, "%Y") eq """#,
     );
 }

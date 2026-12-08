@@ -266,11 +266,6 @@ def main() -> None:
     scheme["cf.timings.worker_msec"].is_response = True
 
     # Add extra fields that are not mentioned in the official docs
-    add_field(
-        scheme,
-        "true",
-        FieldInformation(TYPE_TO_WIREFILTER_TYPE["Boolean"], False),
-    )
     # Used for account level rulesets
     # https://developers.cloudflare.com/ruleset-engine/managed-rulesets/deploy-managed-ruleset/#deploy-a-managed-ruleset-to-a-phase-at-the-account-level
     # Potentially limited to PRO/BIZ/ENT
