@@ -27,7 +27,7 @@ jobs:
               with:
                 persist-credentials: false
             - name: "Install/Update the Rust version"
-              uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+              uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
               with:
                   toolchain: ${{ matrix.rust }}
                   components: clippy
@@ -51,7 +51,7 @@ jobs:
               with:
                 persist-credentials: false
             - name: "Install/Update the Rust version"
-              uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+              uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
               with:
                   components: rustfmt
                   cache: false
@@ -71,7 +71,7 @@ jobs:
               with:
                 persist-credentials: false
             - name: "Install/Update the Rust version"
-              uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+              uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
               with:
                   toolchain: ${{ matrix.rust }}
 
@@ -111,12 +111,12 @@ jobs:
                 persist-credentials: false
 
             - name: "Install/Update the Rust version"
-              uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
+              uses: actions-rust-lang/setup-rust-toolchain@v2.0.2
               with:
                   toolchain: ${{ matrix.rust }}
                   target: wasm32-unknown-unknown
 
-            - uses: taiki-e/install-action@v2.91.0
+            - uses: taiki-e/install-action@v2.91.4
               with:
                   tool: wasm-bindgen,wasm-pack
 
